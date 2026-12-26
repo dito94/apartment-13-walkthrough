@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Apartment 13</title>
+<meta name="description" content="Walk through every room of Apartment 13 in first person, third person or floor plan. Change the daylight and the lamps, try other wall colours, wood, stone and fabrics, save the versions you like, and compare each room with its design render.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%236b5541'/%3E%3Cpath d='M9 27V5h14v22' fill='none' stroke='%23f7f5f2' stroke-width='2.4'/%3E%3Cpath d='M9 5l9 4v20l-9-2z' fill='%23f7f5f2'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Apartment 13: a walk through the flat">
+<meta property="og:description" content="Walk through every room of a flat before it is built. Try the light, the colours and the materials.">
+<meta property="og:url" content="https://dito94.github.io/apartment-13-walkthrough/">
+<meta property="og:image" content="https://dito94.github.io/apartment-13-walkthrough/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4d433a">
+<meta name="color-scheme" content="light">
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+
+<!-- The loading screen is styled here so that it paints before anything else arrives. -->
+<style>
+  html { height: 100%; background: #4d433a; color-scheme: light; }
+  body { margin: 0; height: 100%; overflow: hidden; font-family: Commissioner, "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+
+  #loader {
+    --door-h: min(60vh, 34rem);
+    --door-w: calc(var(--door-h) * .425);
+    --floor: 20vh;
+    position: fixed; inset: 0; z-index: 100; overflow: hidden;
+    color: #f7f5f2; background: #4d433a;
+  }
+  .ld-stage {
+    position: absolute; inset: 0;
+    background: radial-gradient(90vh 80vh at 62% 46%, #6a5d50 0%, rgba(106, 93, 80, 0) 70%), #4d433a;
+  }
+  .ld-floor {
+    position: absolute; inset: auto 0 0 0; height: var(--floor);
+    background: linear-gradient(#352d26, #4a3e34);
+    box-shadow: inset 0 1px 0 rgba(0, 0, 0, .35);
+  }
+  .ld-door {
+    position: absolute; bottom: var(--floor); left: 58%;
+    width: var(--door-w); height: var(--door-h);
+    perspective: calc(var(--door-h) * 2.4);
+    perspective-origin: 40% 46%;
+    box-shadow: 0 0 0 .5rem #7b5f43, 0 0 0 calc(.5rem + 1px) rgba(0, 0, 0, .3), 0 1.5rem 3rem .5rem rgba(20, 14, 8, .28);
+    clip-path: inset(-4rem -4rem 0 -4rem);
+  }
+  .ld-hall { position: absolute; inset: 0; overflow: hidden; background: #b87f45 url(r-f33cad0b/ref/hall_s.webp) center / cover; }
+  .ld-hall img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .ld-leaf {
+    position: absolute; inset: 0; transform-origin: 0 50%; transform: rotateY(0deg);
+    background: #a07a54 url(data:image/webp;base64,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) center / 100% 100%; overflow: hidden;
+    box-shadow: inset 0 0 0 1px rgba(40, 24, 10, .35);
+    animation: ld-ajar 2.4s .3s cubic-bezier(.3, 0, .2, 1) forwards;
+  }
+  .ld-leaf.live { animation: none; transition: transform .9s cubic-bezier(.25, .6, .25, 1); }
+  .ld-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(30, 18, 8, .04), rgba(30, 18, 8, .34)); }
+  .ld-no {
+    position: absolute; top: 25%; left: 0; right: 0; text-align: center;
+    font-size: calc(var(--door-h) * .058); font-weight: 500; line-height: 1; color: #f3e6d2;
+    font-variation-settings: "FLAR" 100;
+  }
+  .ld-handle { position: absolute; right: 9%; top: 52%; width: 15%; height: .32rem; background: #d9c3a2; box-shadow: 0 .2rem .3rem rgba(30, 16, 4, .45); }
+  .ld-spill {
+    position: absolute; top: calc(100vh - var(--floor)); left: 58%;
+    width: calc(var(--door-w) * 2.1); height: var(--floor);
+    clip-path: polygon(0 0, 47.6% 0, 100% 100%, 22% 100%);
+    background: linear-gradient(rgba(244, 184, 112, .82), rgba(244, 184, 112, .16));
+    opacity: 0; transition: opacity .9s linear;
+  }
+  .ld-text { position: absolute; bottom: calc(var(--floor) + var(--door-h) * .44); right: calc(42% + 3.5rem); max-width: 26rem; text-align: right; }
+  .ld-text h1 {
+    margin: 0; font-size: clamp(2.1rem, 4.4vw, 3.6rem); font-weight: 400; line-height: 1.05; letter-spacing: -.015em;
+    font-variation-settings: "FLAR" 100;
+  }
+  .ld-text p { margin: .9rem 0 0; font-size: 1.0625rem; line-height: 1.45; color: #e2d8cb; }
+  .ld-text .pct { font-variant-numeric: tabular-nums; color: #f7f5f2; }
+  .ld-text button {
+    margin: 1.2rem 0 0 .5rem; min-height: 2.75rem; padding: 0 1.1rem; border: 0; border-radius: .5rem;
+    font: inherit; font-size: .9375rem; font-weight: 500; color: #2b2520; background: #f7f5f2; cursor: pointer;
+  }
+
+  @media (max-width: 720px) and (orientation: portrait) {
+    #loader { --door-h: min(50vh, 118vw); --floor: 17vh; }
+    .ld-door, .ld-spill { left: calc(50% - var(--door-w) / 2); }
+    .ld-text { right: 1.5rem; left: 1.5rem; bottom: calc(var(--floor) + var(--door-h) + 2.25rem); max-width: none; text-align: center; }
+  }
+  @media (max-height: 500px) {
+    #loader { --door-h: 66vh; --floor: 16vh; }
+    .ld-text { right: calc(42% + 2.25rem); }
+  }
+
+  /* Leaving: walk through the door. ui.js sets the zoom origin and factor. */
+  #loader.leaving { pointer-events: none; background: none; animation: ld-fade .9s .75s ease-in forwards; }
+  #loader.leaving .ld-stage { transition: transform 1.65s cubic-bezier(.55, 0, .35, 1); transform: scale(var(--zoom, 6)); transform-origin: var(--zx, 50%) var(--zy, 50%); }
+  #loader.leaving .ld-text { opacity: 0; transition: opacity .3s; }
+  @keyframes ld-fade { to { opacity: 0; } }
+  @keyframes ld-ajar { to { transform: rotateY(5deg); } }
+  @media (prefers-reduced-motion: reduce) {
+    .ld-leaf { animation: none; }
+    .ld-leaf.live { transition: none; }
+    #loader.leaving { animation: ld-fade .4s linear forwards; }
+    #loader.leaving .ld-stage { transition: none; transform: none; }
+  }
+  #app { visibility: hidden; }
+</style>
+</head>
+<body>
+
+<canvas id="view" tabindex="-1" aria-label="Live view of the apartment"></canvas>
+
+<div id="loader">
+  <div class="ld-stage">
+    <div class="ld-floor"></div>
+    <div class="ld-spill" id="ld-spill"></div>
+    <div class="ld-door" id="ld-door">
+      <div class="ld-hall"><img src="r-f33cad0b/ref/hall.webp" alt=""></div>
+      <div class="ld-leaf" id="ld-leaf">
+        <div class="ld-shade"></div>
+        <div class="ld-no" aria-hidden="true">13</div>
+        <div class="ld-handle"></div>
+      </div>
+    </div>
+  </div>
+  <div class="ld-text">
+    <h1>Apartment 13</h1>
+    <p id="ld-line" role="progressbar" aria-label="Loading the walkthrough" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="ld-label">Opening the front door</span> <span class="pct" id="ld-pct"></span></p>
+    <div id="ld-actions"></div>
+  </div>
+</div>
+
+<!-- Placed after the loading screen so that neither request can hold back the first paint. -->
+<link rel="stylesheet" href="r-f33cad0b/ui.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght,FLAR@300..700,0..100&amp;display=swap" media="print" id="webfont">
+<script>
+  (function () {
+    var l = document.getElementById('webfont');
+    function on() { l.media = 'all'; }
+    if (l.sheet) on(); else l.addEventListener('load', on);
+  })();
+  // A script file that does not arrive cannot be asked for twice in the same page: the browser remembers the failure. So the page loads itself again, once a minute at most and only when its server answers. Resolves to false when that is no way out. ui.js uses it for the engine
+  function loadAgain() {
+    var k = 'apartment13.again';
+    try { if (Date.now() - (+sessionStorage.getItem(k) || 0) < 60000) return Promise.resolve(false); sessionStorage.setItem(k, Date.now()); } catch (e) { return Promise.resolve(false); }
+    return new Promise(function (r) { setTimeout(r, 700); }).then(function () { return fetch(location.href, { cache: 'no-store' }); }).then(function (a) { if (!a.ok) return false; location.reload(); return new Promise(function () {}); }).catch(function () { return false; });
+  }
+  function noPage() {
+    loadAgain().then(function () {
+      var p = document.createElement('p'), b = document.createElement('button'); p.setAttribute('role', 'alert'); p.textContent = 'The connection was lost while the apartment was loading.'; b.textContent = 'Try again'; b.onclick = function () { location.reload(); };
+      document.getElementById('ld-line').replaceWith(p); document.getElementById('ld-actions').replaceChildren(b); b.focus();
+    });
+  }
+</script>
+
+<!-- Icons: 24 unit grid, 1.5 stroke, square ends, like a drawing. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-first" viewBox="0 0 24 24"><path d="M2.5 12C5 7.800 8.200 5.700 12 5.700s7 2.100 9.500 6.300c-2.500 4.200-5.700 6.300-9.500 6.300S5 16.200 2.500 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-third" viewBox="0 0 24 24"><circle cx="12" cy="4.900" r="2.300"/><path d="M12 9v6.200M7 10.200c3.300 1 6.700 1 10 0M12 15l-3 6.200M12 15l3 6.200"/></symbol>
+  <symbol id="i-plan" viewBox="0 0 24 24"><path d="M3.500 4.500h17v15h-17zM11 4.500v5.700M11 13.700v5.800M3.500 13h4M14.500 11.500h6"/></symbol>
+  <symbol id="i-peek" viewBox="0 0 24 24"><path d="M3.500 4.800h17v14.400h-17zM12 4.800v14.400M12 7.800l-8.500 6M12 13.300l-8.300 5.900M7.700 4.800l-4.200 3"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+  <symbol id="i-light" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.700"/><path d="M12 2.800v2.800M12 18.400v2.800M2.800 12h2.800M18.400 12h2.800M5.500 5.500l2 2M16.500 16.500l2 2M18.500 5.500l-2 2M7.500 16.500l-2 2"/></symbol>
+  <symbol id="i-looks" viewBox="0 0 24 24"><path d="M3.500 4h10v9.500h-10zM16.500 4h4v16h-4zM3.500 16.500h10V20h-10z"/></symbol>
+  <symbol id="i-finish" viewBox="0 0 24 24"><path d="M4 3.800h5.800v13.500a2.900 2.900 0 0 1-5.800 0zM9.800 8.700l3.700-3.700 4.100 4.100-8.600 8.600M12.300 14.400h7.900v5.800H6.900"/></symbol>
+  <symbol id="i-renders" viewBox="0 0 24 24"><path d="M3.500 4.800h17v14.400h-17zM3.500 16l5-5 4 4 2.700-2.700 5.300 5.200"/><circle cx="15.300" cy="8.900" r="1.300"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3.500 7.500h4L9 5h6l1.500 2.500h4v11.700h-17z"/><circle cx="12" cy="13" r="3.300"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M4.500 9.500v-5h5M14.500 4.500h5v5M19.500 14.500v5h-5M9.500 19.500h-5v-5"/></symbol>
+  <symbol id="i-unfull" viewBox="0 0 24 24"><path d="M9.500 4.500v5h-5M19.500 9.500h-5v-5M14.500 19.500v-5h5M4.500 14.500h5v5"/></symbol>
+  <symbol id="i-hide" viewBox="0 0 24 24"><path d="M8.300 19.200h12.200V6.500M16.500 4.800h-13v12.600M20.500 3.200 3.500 20.800"/></symbol>
+  <symbol id="i-show" viewBox="0 0 24 24"><path d="M3.500 4.800h17v14.400h-17zM7 15.700h10M7 8.300h3.500M15.500 8.300H17"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><path d="M8.300 9.100c0-2.300 1.600-3.800 3.800-3.800s3.700 1.400 3.700 3.400c0 2.800-3.700 3-3.700 5.900M12.100 17v2"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M8.500 4.800 4 9.300l4.500 4.500M4.500 9.300h10a5 5 0 0 1 0 10H10"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15.500 4.800 4.500 4.500-4.500 4.500M19.500 9.300h-10a5 5 0 0 0 0 10H14"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.500 7h15M9.500 7V4.300h5V7M6.700 7l.8 12.700h9L17.300 7M10.300 10.500v5.700M13.700 10.500v5.700"/></symbol>
+  <symbol id="i-door" viewBox="0 0 24 24"><path d="M6 20.500v-17h12v17M3 20.500h18M14.700 11.500v2.300"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M12 21c-4.300-4.300-6.500-7.900-6.500-10.800a6.500 6.500 0 0 1 13 0C18.500 13.100 16.300 16.700 12 21Z"/><circle cx="12" cy="10.200" r="2.300"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M13.500 4.500h6v6M10.500 19.500h-6v-6M19.500 4.500l-6 6M4.500 19.500l6-6"/></symbol>
+  <symbol id="i-shrink" viewBox="0 0 24 24"><path d="M19.5 10.5h-6v-6M4.500 13.500h6v6M13.500 10.500l6-6M10.500 13.500l-6 6"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="m14.500 5-7 7 7 7"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m9.500 5 7 7-7 7"/></symbol>
+  <symbol id="i-compare" viewBox="0 0 24 24"><path d="M12 2.800v18.400M12 5.500H3.500v13H12M14.500 5.500h6v13h-6"/></symbol>
+  <symbol id="i-stand" viewBox="0 0 24 24"><path d="M12 3.500v12M7.500 11l4.500 4.500 4.500-4.500M7 15.500c-2 .5-3.200 1.300-3.200 2.200 0 1.600 3.700 2.800 8.200 2.800s8.200-1.200 8.200-2.800c0-.9-1.200-1.700-3.200-2.200"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><path d="M4.500 7h15M4.500 12h15M4.500 17h15"/></symbol>
+  <symbol id="i-spot" viewBox="0 0 24 24"><path d="M4 3.500h16M9 3.500v6.800h6V3.500M8 13.500l-2.500 6M12 13.500v7M16 13.500l2.500 6"/></symbol>
+  <symbol id="i-lamp" viewBox="0 0 24 24"><path d="M7.500 3.500h9l2 8h-13zM12 11.500v9M8 20.500h8"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M6.500 4h11v16.300L12 16l-5.500 4.300z"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4.500 4.500v5h5M5 9.300a7.500 7.500 0 1 1-.5 3.700"/></symbol>
+</svg>
+
+<div id="app" inert>
+  <h1 class="sr">Apartment 13</h1>
+  <header id="top">
+    <div class="fronts" id="place">
+      <button class="front place" id="b-rooms" aria-expanded="false" aria-controls="t-rooms">
+        <span class="place-text"><span class="place-home">Apartment 13</span><span class="place-room" id="room-name">Living room</span></span>
+        <svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg>
+      </button>
+    </div>
+    <div class="fronts" id="modes" role="group" aria-label="View">
+      <button class="front" data-mode="first" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="#i-first"/></svg><span>First person</span></button>
+      <button class="front" data-mode="third" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-third"/></svg><span>Third person</span></button>
+      <button class="front" data-mode="plan" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-plan"/></svg><span>Floor plan</span></button>
+    </div>
+    <div class="fronts" id="tools" role="group" aria-label="Tools">
+      <button class="front sq" data-act="snapshot" aria-label="Take a picture"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg></button>
+      <button class="front sq" data-act="hide" aria-label="Hide the controls" data-key="H"><svg class="i" aria-hidden="true"><use href="#i-hide"/></svg></button>
+      <button class="front sq" data-act="fullscreen" aria-label="Full screen"><svg class="i" aria-hidden="true"><use href="#i-full"/></svg></button>
+      <button class="front sq" data-act="help" aria-label="Help" data-key="?"><svg class="i" aria-hidden="true"><use href="#i-help"/></svg></button>
+    </div>
+    <div class="fronts" id="more">
+      <button class="front sq" id="b-more" aria-label="More" aria-expanded="false" aria-controls="t-more"><svg class="i" aria-hidden="true"><use href="#i-more"/></svg></button>
+    </div>
+  </header>
+
+  <nav class="card menu" id="t-rooms" aria-label="Rooms" hidden></nav>
+  <div class="card menu" id="t-more" role="group" aria-label="More" hidden>
+    <button class="row" data-act="snapshot"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg><span>Take a picture</span></button>
+    <button class="row" data-act="hide"><svg class="i" aria-hidden="true"><use href="#i-hide"/></svg><span>Hide the controls</span></button>
+    <button class="row" data-act="fullscreen"><svg class="i" aria-hidden="true"><use href="#i-full"/></svg><span>Full screen</span></button>
+    <button class="row" data-act="help"><svg class="i" aria-hidden="true"><use href="#i-help"/></svg><span>Help</span></button>
+  </div>
+
+  <div class="fronts column" id="plan-tools" role="group" aria-label="Zoom">
+    <button class="front sq two-d" id="b-2d" aria-pressed="false" aria-label="View from straight above">2D</button>
+    <button class="front sq" id="b-in" aria-label="Zoom in"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button>
+    <button class="front sq" id="b-out" aria-label="Zoom out"><svg class="i" aria-hidden="true"><use href="#i-minus"/></svg></button>
+  </div>
+
+  <section id="map" class="card" aria-label="Map" hidden>
+    <div class="map-plan" id="map-plan"></div>
+    <div class="map-bar">
+      <button class="mini" id="b-map-size" aria-label="Enlarge the map"><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg></button>
+      <button class="mini" id="b-map-off" aria-label="Close the map" data-key="M"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+  </section>
+  <div class="fronts" id="map-open"><button class="front sq" id="b-map" aria-label="Show the map" data-key="M"><svg class="i" aria-hidden="true"><use href="#i-map"/></svg></button></div>
+
+  <div id="stick" aria-hidden="true"><div class="stick-knob" id="knob"></div></div>
+
+  <div id="bottom">
+    <div id="prompt" class="card" hidden><svg class="i" aria-hidden="true"><use href="#i-door"/></svg><strong id="prompt-label"></strong><span id="prompt-act"></span></div>
+    <aside class="card" id="hint" aria-label="How to move around" hidden></aside>
+
+    <section class="card tray" id="t-light" aria-labelledby="h-light" hidden>
+      <div class="head"><h2 id="h-light">Light</h2><output id="clock" for="time"></output><button class="mini" data-close="light" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <div class="tray-body">
+        <div class="day">
+          <input type="range" id="time" min="0" max="1" step="0.005" aria-label="Time of day">
+          <div class="stops" id="stops"></div>
+        </div>
+        <div class="dimmer" id="d-spots"></div>
+        <div class="dimmer" id="d-lamps"></div>
+      </div>
+    </section>
+
+    <section class="card tray" id="t-looks" aria-labelledby="h-looks" hidden>
+      <div class="head"><h2 id="h-looks">Looks</h2><p id="look-note"></p><button class="mini" data-close="looks" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <div class="tray-body looks" id="looks"></div>
+    </section>
+
+    <div class="fronts" id="dock" role="group" aria-label="Change the apartment">
+      <button class="front" data-tray="light" data-key="L" aria-expanded="false" aria-controls="t-light"><svg class="i" aria-hidden="true"><use href="#i-light"/></svg><span>Light</span></button>
+      <button class="front" data-tray="looks" data-key="K" aria-expanded="false" aria-controls="t-looks"><svg class="i" aria-hidden="true"><use href="#i-looks"/></svg><span>Looks</span></button>
+      <button class="front" data-tray="finishes" data-key="F" aria-expanded="false" aria-controls="finishes"><svg class="i" aria-hidden="true"><use href="#i-finish"/></svg><span>Finishes</span><i class="dot" id="dot" hidden><span class="sr">, changed</span></i></button>
+      <button class="front" data-act="gallery" data-key="R" aria-haspopup="dialog"><svg class="i" aria-hidden="true"><use href="#i-renders"/></svg><span>Renders</span></button>
+    </div>
+  </div>
+
+  <aside class="card" id="finishes" aria-labelledby="h-fin" hidden>
+    <div class="head">
+      <h2 id="h-fin">Finishes</h2>
+      <button class="mini" id="b-peek" aria-label="Hold to see the original design"><svg class="i" aria-hidden="true"><use href="#i-peek"/></svg></button>
+      <button class="mini" id="b-undo" aria-label="Undo"><svg class="i" aria-hidden="true"><use href="#i-undo"/></svg></button>
+      <button class="mini" id="b-redo" aria-label="Redo"><svg class="i" aria-hidden="true"><use href="#i-redo"/></svg></button>
+      <button class="mini" data-close="finishes" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Finishes">
+      <button role="tab" id="tab-mat" aria-controls="p-mat" aria-selected="true">Materials</button>
+      <button role="tab" id="tab-ver" aria-controls="p-ver" aria-selected="false" tabindex="-1">Saved</button>
+    </div>
+    <div class="scroll" id="p-mat" role="tabpanel" aria-labelledby="tab-mat"></div>
+    <div class="scroll" id="p-ver" role="tabpanel" aria-labelledby="tab-ver" hidden></div>
+    <div class="foot" id="fin-foot">
+      <button class="btn quiet" id="b-reset"><svg class="i" aria-hidden="true"><use href="#i-reset"/></svg>Reset</button>
+      <button class="btn" id="b-save"><svg class="i" aria-hidden="true"><use href="#i-save"/></svg>Save version</button>
+    </div>
+  </aside>
+</div>
+
+<div id="say" class="sr" role="status"></div>
+<div id="toast" hidden></div>
+<div id="tip" aria-hidden="true" hidden></div>
+<div class="fronts" id="unhide" hidden><button class="front sq" data-act="hide" aria-label="Show the controls" data-key="H"><svg class="i" aria-hidden="true"><use href="#i-show"/></svg></button></div>
+
+<section id="compare" aria-labelledby="cmp-name" hidden>
+  <div class="cmp-frame" id="cmp-frame">
+    <img id="cmp-img" alt="" draggable="false">
+    <span class="cmp-tag left" id="tag-l">Design render</span>
+    <span class="cmp-tag right" id="tag-r">Walkthrough</span>
+    <div class="cmp-bar" id="cmp-bar" role="slider" tabindex="0" aria-label="Divider between the render and the walkthrough" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span class="cmp-grip"><svg class="i" aria-hidden="true"><use href="#i-prev"/></svg><svg class="i" aria-hidden="true"><use href="#i-next"/></svg></span></div>
+  </div>
+  <div class="cmp-top" id="cmp-top">
+    <h2 id="cmp-name"></h2>
+    <div class="fronts"><button class="front" id="b-cmp-close" aria-label="Stop comparing"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg><span>Stop comparing</span></button></div>
+  </div>
+  <div class="cmp-foot" id="cmp-foot">
+    <div class="fronts">
+      <button class="front sq" id="b-cmp-prev" aria-label="Previous render"><svg class="i" aria-hidden="true"><use href="#i-prev"/></svg></button>
+      <button class="front" id="b-cmp-light" aria-pressed="true" aria-label="Light as in the render"><svg class="i" aria-hidden="true"><use href="#i-light"/></svg><span>Light as in the render</span></button>
+      <button class="front sq" id="b-cmp-next" aria-label="Next render"><svg class="i" aria-hidden="true"><use href="#i-next"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<dialog class="modal" id="m-gallery" aria-labelledby="gal-title">
+  <div class="head"><h2 id="gal-title">Design renders</h2><button class="mini" data-dismiss aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div class="gal-stage"><img id="gal-img" alt=""></div>
+  <div class="gal-act">
+    <p id="gal-name" aria-live="polite"></p>
+    <button class="btn quiet" id="b-gal-go"><svg class="i" aria-hidden="true"><use href="#i-stand"/></svg>Stand here</button>
+    <button class="btn" id="b-gal-cmp"><svg class="i" aria-hidden="true"><use href="#i-compare"/></svg>Compare</button>
+  </div>
+  <div class="gal-strip" id="gal-strip"></div>
+</dialog>
+
+<dialog class="modal" id="m-shot" aria-labelledby="shot-title">
+  <div class="head"><h2 id="shot-title">Your picture</h2><button class="mini" data-dismiss aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div class="gal-stage"><img id="shot-img" alt="Picture of the current view"></div>
+  <p class="shot-note" id="shot-note"></p>
+</dialog>
+
+<dialog class="modal small" id="m-help" aria-labelledby="help-title">
+  <div class="head"><h2 id="help-title">Moving around</h2><button class="mini" data-dismiss aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <dl class="help" id="help"></dl>
+  <details class="note" style="margin-top:1rem">
+    <summary style="cursor:pointer;padding:.75rem 0">Credits and licences</summary>
+    <p style="margin:.5rem 0">Walking figure, movement: The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. Free to use, also in products that are sold; the motion data may not be resold directly, even in converted form. BVH conversion by cgspeed.</p>
+    <p style="margin:.5rem 0">Walking figure, body, clothes and hair: MakeHuman data (makehumancommunity.org) by Data Collection AB, Joel Palmius, Jonas Hauquier and culturalibre, CC0 1.0, changed here.</p>
+    <p style="margin:.5rem 0">Texture sources: Poly Haven (polyhaven.com), CC0 1.0.</p>
+    <p style="margin:.5rem 0">3D in the browser: three.js, MIT License, copyright 2010-2025 three.js authors.</p>
+    <p style="margin:.5rem 0">Typeface: Commissioner, SIL Open Font License 1.1.</p>
+  </details>
+</dialog>
+
+<noscript><p style="position:fixed;inset:auto 1.5rem 1.5rem;z-index:200;color:#f7f5f2">The walkthrough needs JavaScript.</p></noscript>
+<script type="module" src="r-f33cad0b/ui.js" onerror="noPage()"></script>
+</body>
+</html>
