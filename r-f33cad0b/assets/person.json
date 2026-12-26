@@ -1,0 +1,375 @@
+{
+ "file": "person.glb",
+ "units": "metres, Y up, facing +Z, origin on the floor between the feet",
+ "height_m": 1.772,
+ "triangles": 24759,
+ "bones": 32,
+ "materials": 2,
+ "size_bytes": 1337708,
+ "clips": {
+  "idle": {
+   "length_s": 7.2,
+   "speed_mps": 0.0,
+   "keys": 73,
+   "foot_slide": {
+    "median_mps": 0.0,
+    "p90_mps": 0.001,
+    "at_touch_down_mm": 0.0,
+    "at_toe_off_mm": 0.0
+   },
+   "sole_below_floor_mm": 0.0
+  },
+  "walk": {
+   "length_s": 1.1483,
+   "speed_mps": 1.342,
+   "keys": 47,
+   "foot_slide": {
+    "median_mps": 0.011,
+    "p90_mps": 0.045,
+    "at_touch_down_mm": 4.2,
+    "at_toe_off_mm": 5.2
+   },
+   "sole_below_floor_mm": 0.7
+  },
+  "run": {
+   "length_s": 0.8,
+   "speed_mps": 2.918,
+   "keys": 49,
+   "foot_slide": {
+    "median_mps": 0.032,
+    "p90_mps": 0.066,
+    "at_touch_down_mm": 4.9,
+    "at_toe_off_mm": 4.0
+   },
+   "sole_below_floor_mm": 0.8
+  }
+ },
+ "clip_source": {
+  "walk": "CMU 07_02",
+  "run": "CMU 16_35",
+  "idle": "made here, no capture"
+ },
+ "usage": {
+  "speed": "Move the character at speed_mps * timeScale while the clip plays, then the feet do not slide.",
+  "loader": "three.js GLTFLoader, no extra decoders",
+  "hair": "material \"hair\" is alpha tested; with MSAA set alphaToCoverage = true on it for a softer edge. Leave its side at FrontSide, also in passes with a material of your own: the loose tufts are in the file once per side, and with DoubleSide the two flicker and turn black"
+ },
+ "blending": {
+  "phase": "phase = time / length_s, 0..1. Walk and run are lined up where the left foot carries the body (walk 0.32, run 0.38), not where it lands: one shared phase for both keeps the standing foot in place while they are mixed. The right foot follows half a cycle later.",
+  "contact_phases": {
+   "idle": {
+    "L": [
+     0,
+     1
+    ],
+    "R": [
+     0,
+     1
+    ]
+   },
+   "walk": {
+    "L": [
+     0.02,
+     0.62
+    ],
+    "R": [
+     0.52,
+     0.13
+    ]
+   },
+   "run": {
+    "L": [
+     0.24,
+     0.52
+    ],
+    "R": [
+     0.74,
+     0.02
+    ]
+   }
+  },
+  "contact_note": "[from, to] while the shoe is on the floor; a span whose end is smaller than its start runs over phase 1.",
+  "stride_m": {
+   "walk": 1.541,
+   "run": 2.334
+  },
+  "clip_by_speed": {
+   "walk_from": 0.9,
+   "walk_up_to": 2.4,
+   "run_from": 2.4,
+   "back_to_walk_below": 2.2,
+   "run_up_to": 3.3
+  },
+  "speed": "Choose the clip by speed. From 0.9 to 2.4 m/s: walk, timeScale = speed / 1.342. From 2.4 to 3.3 m/s: run, timeScale = speed / 2.918 (0.82 at 2.4; slower than that the jog would float, because its flight falls too slowly). Going back, change to walk only below 2.2 m/s, so that the clip does not flicker at the limit. Never stay in a mix of walk and run.",
+  "slow_walk": "Below 0.9 m/s do not only lower timeScale, that is slow motion with full strides (39 steps a minute at 0.5 m/s): shorten the stride. Mix in a share s of idle and hold the foot that is on the floor in place with leg IK: s = 1 - (speed / 0.9) ** 0.5, cycles per second = speed / (1.541 * (1 - s)). A controller without foot locking should treat 0.9 m/s as its slowest walk and go from there straight to idle.",
+  "walk_run": "One shared phase for walk and run, both actions set from it: action.time = phase * length_s. With w = weight of run: phase += speed * dt / (1.541 * (1 - w) + 2.334 * w). Pass through the mix in 0.3 s.",
+  "idle_walk_phases": [
+   0.25,
+   0.75
+  ],
+  "idle_walk": "Start walk at phase 0.25 (the left foot carries the body) or 0.75 (the right foot) and fade 0.25 s: w = smoothstep(t / 0.25) is the weight of walk, the body moves at speed * w, and the phase of walk runs at its full rate (speed / 1.541 per second) from the first frame. The same backwards to stop: walk on until the phase passes 0.25 or 0.75, at most half a cycle (0.57 s), then fade out in 0.25 s with the body at speed * w and the phase still at its full rate. That is about 10 cm of slide at 1.34 m/s; at another moment, or with the body at full speed at once, it is 15 to 57 cm (slide_per_change_mm).",
+  "idle_run": "Never fade between idle and run directly, that drags a foot 30 to 50 cm. Ramp the speed over about 0.4 s and let the speed rule choose: idle, walk, run, and the same way back. If a stop comes while running, first slow down into walk.",
+  "foot_lift": "While two clips are mixed the shoes can dip below the floor. Each frame, after mixer.update: take the lowest world height y of sole_points (offsets in the space of the named bones, bone.localToWorld), and if y is below the floor raise the whole figure by that depth. Ease the raise out over 0.1 s.",
+  "sole_points": {
+   "footL": [
+    [
+     0.0124,
+     -0.065,
+     -0.0681
+    ],
+    [
+     -0.0455,
+     -0.0715,
+     0.1113
+    ],
+    [
+     0.0563,
+     -0.0715,
+     0.0967
+    ],
+    [
+     -0.0339,
+     -0.0675,
+     -0.0548
+    ],
+    [
+     0.0342,
+     -0.0709,
+     -0.0415
+    ],
+    [
+     -0.0223,
+     -0.0642,
+     -0.0666
+    ],
+    [
+     0.0283,
+     -0.0687,
+     -0.0572
+    ],
+    [
+     -0.0062,
+     -0.0643,
+     -0.0695
+    ],
+    [
+     0.0281,
+     -0.0733,
+     0.0825
+    ],
+    [
+     -0.0365,
+     -0.0695,
+     -0.039
+    ],
+    [
+     -0.0389,
+     -0.0732,
+     0.1051
+    ],
+    [
+     0.0131,
+     -0.0679,
+     -0.0624
+    ],
+    [
+     0.0244,
+     -0.0656,
+     -0.0643
+    ],
+    [
+     0.0535,
+     -0.0727,
+     0.0774
+    ]
+   ],
+   "toeL": [
+    [
+     -0.0002,
+     -0.0216,
+     0.0511
+    ],
+    [
+     0.0228,
+     -0.0245,
+     0.0252
+    ],
+    [
+     -0.0463,
+     -0.0248,
+     0.0372
+    ],
+    [
+     -0.0356,
+     -0.0221,
+     0.0536
+    ],
+    [
+     -0.0106,
+     -0.0256,
+     0.028
+    ],
+    [
+     0.0138,
+     -0.0227,
+     0.0406
+    ],
+    [
+     -0.0165,
+     -0.0198,
+     0.0582
+    ]
+   ],
+   "footR": [
+    [
+     -0.0124,
+     -0.065,
+     -0.0681
+    ],
+    [
+     0.0455,
+     -0.0715,
+     0.1113
+    ],
+    [
+     -0.0563,
+     -0.0715,
+     0.0967
+    ],
+    [
+     0.0339,
+     -0.0675,
+     -0.0548
+    ],
+    [
+     -0.0342,
+     -0.0709,
+     -0.0415
+    ],
+    [
+     0.0223,
+     -0.0642,
+     -0.0666
+    ],
+    [
+     -0.0283,
+     -0.0687,
+     -0.0572
+    ],
+    [
+     0.0062,
+     -0.0643,
+     -0.0695
+    ],
+    [
+     -0.0281,
+     -0.0733,
+     0.0825
+    ],
+    [
+     0.0365,
+     -0.0695,
+     -0.039
+    ],
+    [
+     0.0389,
+     -0.0732,
+     0.1051
+    ],
+    [
+     -0.0131,
+     -0.0679,
+     -0.0624
+    ],
+    [
+     -0.0244,
+     -0.0656,
+     -0.0643
+    ],
+    [
+     -0.0535,
+     -0.0727,
+     0.0774
+    ]
+   ],
+   "toeR": [
+    [
+     0.0002,
+     -0.0216,
+     0.0511
+    ],
+    [
+     -0.0228,
+     -0.0245,
+     0.0252
+    ],
+    [
+     0.0463,
+     -0.0248,
+     0.0372
+    ],
+    [
+     0.0356,
+     -0.0221,
+     0.0536
+    ],
+    [
+     0.0106,
+     -0.0256,
+     0.028
+    ],
+    [
+     -0.0138,
+     -0.0227,
+     0.0406
+    ],
+    [
+     0.0165,
+     -0.0198,
+     0.0582
+    ]
+   ]
+  },
+  "slide_per_change_mm": {
+   "idle_to_walk": {
+    "mean_mm": 238,
+    "max_mm": 397,
+    "at_advised_phases": 113
+   },
+   "walk_to_idle": {
+    "mean_mm": 308,
+    "max_mm": 570,
+    "at_advised_phases": 97
+   },
+   "walk_to_run": {
+    "mean_mm": 64,
+    "max_mm": 97
+   },
+   "run_to_walk": {
+    "mean_mm": 70,
+    "max_mm": 103
+   },
+   "walk_to_run_at_limit": {
+    "mean_mm": 65,
+    "max_mm": 76
+   },
+   "run_to_walk_at_limit": {
+    "mean_mm": 84,
+    "max_mm": 165
+   },
+   "note": "way the standing foot slides over the floor during one change, over ten start phases; 0.25 s for idle <-> walk, 0.3 s for walk <-> run; at_limit = at the speeds where the rule changes the clip"
+  },
+  "sole_below_floor_after_lift_mm": {
+   "idle_to_walk": 2.8,
+   "walk_to_idle": 2.7,
+   "walk_to_run": 3.0,
+   "run_to_walk": 3.0
+  }
+ },
+ "licences": {
+  "body_clothes_hair": "MakeHuman data (makehumancommunity.org) by Data Collection AB, Joel Palmius, Jonas Hauquier and, for some hair, culturalibre: CC0 1.0, taken from npm ara3d-data 1.4.0. Reshaped, draped, simplified and retextured here.",
+  "motion": "walk and run come from the CMU Graphics Lab Motion Capture Database (BVH conversion by cgspeed). Free to use, also in products that are sold; the motion data may not be resold directly, even in converted form.",
+  "acknowledgement": "The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217."
+ },
+ "foot_slide_note": "Slip of the sole over the floor at speed_mps, measured on the finished shoe mesh at 480 steps per cycle, the worse foot. The mm values are the way slid in the first and the last 8 % of the cycle on the floor."
+}
